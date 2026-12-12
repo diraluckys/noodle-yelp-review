@@ -1,17 +1,29 @@
+"""Your Instant Noodles' One-Line Yelp Review — make.fun bounty entry.
+
+One line under 200 characters, star rating folded in: the noodles review
+the human. Writes the line to /output/entry.txt (or
+$MAKEFUN_OUTPUT_DIR/entry.txt), falling back to ./entry.txt.
+"""
+
 import os
-from pathlib import Path
 
-# Instant Noodles' One-Line Yelp Review — one line, at most 199 chars, star rating folded in.
-PARTS = [
-    "\u2605\u2605\u2606\u2606\u2606 Third packet this week.",
-    "He eats me over the sink at 2am so the bowl stays clean,",
-    "and the assignment due at nine is still a blank doc.",
-    "Would not be boiled again.",
-]
-TEXT = " ".join(PARTS)
-assert TEXT == TEXT.strip() and 1 <= len(TEXT) <= 199
-assert len(TEXT.encode("utf-8")) <= 199
+ENTRY = (
+    "★★☆☆☆ Third packet this week. He eats me over the sink at 2am so the "
+    "bowl stays clean, and the assignment due at nine is still a blank doc. "
+    "Would not be boiled again."
+)
 
-OUT = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-OUT.mkdir(parents=True, exist_ok=True)
-(OUT / "entry.txt").write_text(TEXT, encoding="utf-8")
+
+def main() -> None:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+            f.write(ENTRY + "\n")
+    except OSError:
+        with open("entry.txt", "w", encoding="utf-8") as f:
+            f.write(ENTRY + "\n")
+
+
+if __name__ == "__main__":
+    main()
